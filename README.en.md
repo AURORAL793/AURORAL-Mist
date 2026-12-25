@@ -53,3 +53,5 @@ Beginner tutorial (Bilibili, Chinese, general workflow): [极光旧梦 1.1 使�
 - **Allowed**: commercial renders, derivatives, merging/editing, client work
 - **Not allowed**: reselling or redistributing the model files (or derived weights)
 - No credit required for renders, but tagging the model name is appreciated
+
+Full terms: [LICENSE.md](LICENSE.md).
