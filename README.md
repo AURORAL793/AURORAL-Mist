@@ -48,10 +48,6 @@
 
 新手教程（B 站，通用流程）：[极光旧梦 1.1 使用教程](https://www.bilibili.com/video/BV15zk9zeEpU/)
 
-## 旧版本
-
-极光旧梦（v1.0 / v1.1 / v1.2 / v1.3 / v1.4）：<https://github.com/AURORAL793/AURORAL-Nostalgia>
-
 ## 授权
 
 - **允许**：商用出图、二次创作、融合改模、接单交付
