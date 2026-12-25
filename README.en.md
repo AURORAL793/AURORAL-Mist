@@ -48,10 +48,6 @@ Best for: anime / 2D illustrations, character art, atmospheric scenes; an "anime
 
 Beginner tutorial (Bilibili, Chinese, general workflow): [极光旧梦 1.1 使用教程](https://www.bilibili.com/video/BV15zk9zeEpU/)
 
-## Older versions
-
-AURORAL Nostalgia (v1.0 / v1.1 / v1.2 / v1.3 / v1.4): <https://github.com/AURORAL793/AURORAL-Nostalgia>
-
 ## License
 
 - **Allowed**: commercial renders, derivatives, merging/editing, client work
