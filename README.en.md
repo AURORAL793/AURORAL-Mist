@@ -6,6 +6,8 @@
 
 **Free (v1.0)** — all four tiers are available below.
 
+> ⚠️ **AURORAL Mist and AURORAL Nostalgia must not be used together** — do not load or stack both LoRAs; pick one by subject: anime / 2D → Mist, realistic / cinematic → Nostalgia.
+
 ## Download
 
 | Tier | File (GitHub Release, ASCII name) | Size | SHA-256 |
@@ -33,7 +35,7 @@ Best for: anime / 2D illustrations, character art, atmospheric scenes; an "anime
 - **AURORAL Nostalgia**: cinematic / semi-realistic / realistic leaning, wide subject range.
 - **AURORAL Mist**: the anime-tuned model of the AURORAL series — better anime rendering, steadier facial lighting.
 
-**Do not use the two together** — do not load or stack both LoRAs; pick one by subject: Nostalgia for realistic/cinematic, Mist for anime/2D.
+Pick one by subject: Nostalgia for realistic/cinematic, Mist for anime/2D.
 
 ## Usage (Krea 2)
 
