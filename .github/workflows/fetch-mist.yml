@@ -1,0 +1,51 @@
+name: publish-mist
+
+# 从 Civitai 下载 极光雾梦 四个档位（免费，匿名可下）→ 校验 SHA-256 → 上传为 GitHub Release v1.0 资产。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download Mist files from Civitai
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          dl() { # fileId outname sha256(lowercase)
+            echo "== $2"
+            curl -fL --retry 5 --retry-delay 5 --retry-all-errors \
+              -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36" \
+              "https://civitai.com/api/download/models/3531732?fileId=$1" -o "out/$2"
+            size=$(stat -c%s "out/$2")
+            actual=$(sha256sum "out/$2" | awk '{print tolower($1)}')
+            echo "   size=$size sha=$actual"
+            [ "$actual" = "$3" ] || { echo "::error::SHA mismatch $2: got $actual"; exit 1; }
+          }
+          dl 3453261 krea2_auroraMist-AURORAL-1.0_r128.safetensors f40201d93cfcc04d3736aeb0d6ad762ce19a9698ac7b0cfb1910b3906d67dc9e
+          dl 3453262 krea2_auroraMist-AURORAL-1.0_r64.safetensors 021d50ae04bd5dbf4716e23e0b7300d2c9a8ec36d26d18b22d30f147350a876b
+          dl 3453263 krea2_auroraMist-AURORAL-1.0_r32.safetensors e0aa5abe4fe643c04e434abd09c352dc7d58ace3a1340c8f243aa32b2b143aaa
+          dl 3453264 krea2_auroraMist-AURORAL-1.0_r16.safetensors 14b28eac7241201a43118447afdc1cd7523d51f3feca2fb59663f34717698b30
+          ls -l out
+
+      - name: Create release and upload assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release view v1.0 >/dev/null 2>&1 || gh release create v1.0 \
+            --title "v1.0 — AURORAL Mist" \
+            --notes "极光雾梦 1.0 — 极光系列 · 二次元特调（免费）。四档：r128（872 MB）/ r64（436 MB）/ r32（218 MB）/ r16（109 MB）；推荐 r128，只加载一个。"
+          for f in out/*.safetensors; do
+            echo "upload ${f##*/}"
+            gh release upload v1.0 "$f" --clobber
+          done
+          echo "--- release assets ---"
+          gh release view v1.0 --json assets --jq '.assets[] | "\(.name) \(.size)"'
